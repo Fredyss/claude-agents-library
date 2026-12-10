@@ -1,6 +1,6 @@
 # Solidity Language Reference
 
-Core language mechanics, current to the 0.8.x series. The recurring theme: Solidity exposes the EVM's cost and storage model directly, so seemingly small choices (where data lives, what visibility a function has) have real consequences for gas and safety.
+Core language mechanics, current to 0.8.39 and the 0.9.0 breaking release (December 2026). The recurring theme: Solidity exposes the EVM's cost and storage model directly, so seemingly small choices (where data lives, what visibility a function has) have real consequences for gas and safety.
 
 ## Contents
 - File and contract structure
@@ -99,7 +99,7 @@ A revert undoes all state changes in the transaction and refunds remaining gas. 
 ## Inheritance and interfaces
 
 - `contract Child is Parent { ... }`; multiple inheritance is allowed and linearized C3-style — list base contracts from most base-like to most derived.
-- Override requires `virtual` on the base function and `override` on the derived one (enforced since 0.6.0). `super.foo()` calls the next implementation in the chain.
+- Override requires `virtual` on the base function and `override` on the derived one (enforced since 0.6.0). Modifiers can no longer be `virtual` as of 0.9.0: factor overridable checks into a `virtual` internal function that the modifier calls. `super.foo()` calls the next implementation in the chain.
 - **interfaces** declare external function signatures with no bodies or state — use them to call other contracts in a typed way (e.g. `IERC20(token).transfer(to, amt)`).
 - **libraries** hold reusable stateless logic; attach with `using SafeERC20 for IERC20;` so you can call `token.safeTransfer(...)`.
 
@@ -108,5 +108,17 @@ A revert undoes all state changes in the transaction and refunds remaining gas. 
 - **Checked arithmetic by default** (since 0.8.0): overflow/underflow revert. Use `unchecked { }` only with a proven-safe justification.
 - **ABI coder v2 is default** (since 0.8.0) — supports nested/dynamic types and does more input validation.
 - **`send`/`transfer` deprecation**: warned since 0.8.31; prefer `call` with a reentrancy guard.
-- **Deprecations heading toward 0.9.0**: identifiers like `at`, `error`, `layout`, `leave`, `super`, `this`, `transient` now emit warnings as they're slated to become keywords — avoid using them as plain names.
-- Always develop against the latest released compiler; only the newest line receives security fixes.
+- **Future keywords**: identifiers like `at`, `error`, `layout`, `leave`, `super`, `this`, `transient` emit warnings because they're slated to become keywords; avoid them as plain names.
+
+## 0.9.0 breaking changes (December 2026)
+
+0.9.0 is the first breaking release since 0.8.0, and deliberately small. Solidity now plans more frequent breaking releases, so expect 0.10 sooner than six years.
+
+- **Virtual modifiers are disallowed.** Move the overridable logic into a `virtual` internal function.
+- **Comparing internal function pointers is disallowed.**
+- **ABI coder v1 is gone** (`pragma abicoder v1` no longer compiles), and the redundant `pragma experimental ABIEncoderV2` is removed.
+- **EVM targets before Constantinople are dropped** (`homestead`, `tangerineWhistle`, `spuriousDragon`, `byzantium`).
+- **`pragma experimental SMTChecker;` is removed**; enable the model checker with engine `chc` instead (BMC and the cvc5 backend are gone).
+- Full list: https://docs.soliditylang.org/en/v0.9.0/090-breaking-changes.html
+
+**Which compiler to use.** A `^0.8.x` pragma means `<0.9.0`, so existing code won't silently pick up 0.9. OpenZeppelin Contracts 5.7 still declares `pragma solidity ^0.8.20;`, so a project that imports it stays on the newest 0.8.x (0.8.39) until its dependencies support 0.9. New code with no such dependencies can target 0.9. Either way, use the newest compiler the dependency tree allows.
