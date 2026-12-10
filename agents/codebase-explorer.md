@@ -1,6 +1,6 @@
 ---
 name: codebase-explorer
-description: Use when asked "where is X", "how does Y work", or any question that requires searching and reading multiple files to answer. Protects the parent context from search noise by returning only a concise answer with file references. Read-only.
+description: Use when answering "where is X" or "how does Y work" means searching and reading several files; returns a concise, read-only answer with file:line references so the search noise stays out of the parent context.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

@@ -12,6 +12,7 @@ The single most important reference here. Smart contracts are immutable, public,
 - Bad randomness
 - Front-running / MEV
 - Oracle and price manipulation
+- Signatures
 - Denial of service
 - Pre-deploy audit checklist
 
@@ -60,7 +61,14 @@ The mempool is public and miners/searchers order transactions. An attacker can s
 
 ## Oracle and price manipulation
 
-Don't read a price from a spot source an attacker can move within one transaction (e.g. a single DEX pool's instantaneous reserves) — flash-loan attacks exploit exactly this. Use robust oracles (Chainlink price feeds) or manipulation-resistant measures (TWAPs), and validate oracle freshness/staleness.
+Don't read a price from a spot source an attacker can move within one transaction (e.g. a single DEX pool's instantaneous reserves) — flash-loan attacks exploit exactly this. Use robust oracles (Chainlink price feeds) or manipulation-resistant measures (TWAPs), and validate oracle freshness/staleness. For Chainlink feeds, check `answer > 0` and `updatedAt` against the feed's heartbeat, and on L2s also check the sequencer-uptime feed before trusting a price.
+
+## Signatures
+
+Off-chain signatures (permits, meta-transactions, orders) are replayable unless you bind them:
+- Use **EIP-712** typed data, with the domain separator covering `chainId` and the verifying contract.
+- Include a per-signer **nonce** (consumed on use) and a **deadline**.
+- Verify with OpenZeppelin `ECDSA`/`SignatureChecker` rather than raw `ecrecover`: raw `ecrecover` returns `address(0)` for invalid signatures, and accepts malleable `s` values. If you must use it, reject `address(0)` explicitly.
 
 ## Denial of service
 
@@ -80,6 +88,7 @@ Walk this before any mainnet deployment:
 - [ ] No unbounded loops over user-growable arrays; payouts use the pull pattern.
 - [ ] `unchecked` blocks are individually justified; downcasts use `SafeCast`.
 - [ ] Inputs validated (zero-address checks, bounds); events emitted on state changes.
+- [ ] Signatures use EIP-712 with chainId, nonce and deadline, verified via OpenZeppelin `ECDSA` (no raw `ecrecover` accepting `address(0)`).
 - [ ] `delegatecall`/proxy storage layout is correct and upgrade authority is restricted.
 - [ ] Comprehensive tests incl. fuzz/invariant and explicit attacker scenarios; static analysis (Slither) run; for meaningful value, an independent professional audit.
 

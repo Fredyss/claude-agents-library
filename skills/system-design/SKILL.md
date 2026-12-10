@@ -1,6 +1,7 @@
 ---
 name: system-design
-description: Reason about scalable backend architecture and answer system design questions across databases, scaling, load balancing, APIs, and security. Use this skill whenever the user is designing or reviewing a backend system, asks "how would you design X" (a URL shortener, news feed, chat app, rate limiter, etc.), is preparing for a system design interview, asks how to scale or make a system more reliable, debates SQL vs NoSQL, REST vs GraphQL, or TCP vs UDP, or wants help with load balancing, caching, CDNs, single points of failure, API design, authentication, or authorization — even if they don't say the words "system design" explicitly.
+description: Designs and reviews scalable backend systems with reference material on scaling, databases, load balancing, APIs and auth. Use when the user asks how to design or scale a system ("design a URL shortener", "our DB is melting"), prepares for a system design interview, or weighs tradeoffs like SQL vs NoSQL, REST vs GraphQL, TCP vs UDP, caching, CDNs or sessions vs JWT.
+argument-hint: "[design prompt or question]"
 ---
 
 # System Design

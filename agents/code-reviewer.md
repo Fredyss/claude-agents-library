@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Use PROACTIVELY after code has been written or modified. Reviews diffs for bugs, regressions, style issues, and missing tests. Read-only — never edits code.
+description: Use PROACTIVELY after code is written or modified to review the diff for bugs, regressions, style issues and missing tests; read-only, never edits code.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

@@ -5,11 +5,21 @@ A curated library of Claude Code subagents and skills.
 ## Install via plugin (recommended)
 
 ```shell
-/plugin marketplace add Fredyss/claude-agents-library
-/plugin install claude-agents-library@claude-agents-library
+/plugin install fredyss-agents --marketplace Fredyss/claude-agents-library
 ```
 
-Skills are invoked as `/claude-agents-library:explain`, agents work automatically.
+On Claude Code older than 2.1.275, add the marketplace first:
+
+```shell
+/plugin marketplace add Fredyss/claude-agents-library
+/plugin install fredyss-agents@claude-agents-library
+```
+
+Skills are invoked as `/fredyss-agents:explain`, agents work automatically.
+
+The plugin was called `claude-agents-library` until December 2026; Claude Code no longer accepts names starting with `claude-`. The marketplace declares the rename; if your install doesn't move over after `/plugin marketplace update claude-agents-library`, uninstall `claude-agents-library` and install `fredyss-agents` with the command above.
+
+To pick up later changes, run `/plugin marketplace update claude-agents-library`. The plugin has no pinned version, so every merge to `main` is an update.
 
 ---
 
@@ -27,23 +37,22 @@ Copy any `.md` file from `agents/` into:
 | [security-auditor](agents/security-auditor.md) | Scans changes for OWASP issues and leaked secrets |
 | [python-specialist](agents/python-specialist.md) | Deep Python expertise — idioms, perf, framework-aware |
 | [js-ts-specialist](agents/js-ts-specialist.md) | JavaScript/TypeScript across all frameworks (detects from project) |
-| [web3-specialist](agents/web3-specialist.md) | Solidity, smart-contract security, ethers/viem |
 | [codebase-explorer](agents/codebase-explorer.md) | Answers "where/how" questions without bloating main context |
-| [fullstack-developer](agents/fullstack-developer.md) | Builds complete features spanning database, API, and frontend |
+| [fullstack-developer](agents/fullstack-developer.md) | Delivers one feature end to end across schema, API, and UI |
 | [system-design-expert](agents/system-design-expert.md) | Designs and reviews scalable backend systems |
-| [solidity-specialist](agents/solidity-specialist.md) | Writes, reviews, audits, and tests Solidity contracts and EVM dApps |
+| [solidity-specialist](agents/solidity-specialist.md) | Writes, reviews, audits, and tests Solidity/EVM contracts and dApp frontends |
 
 ### Skills (slash commands)
 
-Flat commands live in `commands/`, directory skills in `skills/`. Copy into:
-- `~/.claude/commands/` — available in every project
-- `<project>/.claude/commands/` — scoped to that project
+Each skill is a directory under `skills/`. Copy the whole directory into:
+- `~/.claude/skills/` — available in every project
+- `<project>/.claude/skills/` — scoped to that project
 
 | Skill | Command | Purpose |
 |---|---|---|
-| [explain](commands/explain.md) | `/explain <file-or-symbol>` | Explains what a file or function does and why |
-| [standup](commands/standup.md) | `/standup [time-range]` | Generates a standup update from recent git activity |
-| [todo](commands/todo.md) | `/todo [path]` | Lists and prioritizes TODO/FIXME/HACK comments |
+| [explain](skills/explain/SKILL.md) | `/explain <file-or-symbol>` | Explains what a file or function does and why |
+| [standup](skills/standup/SKILL.md) | `/standup [time-range]` | Generates a standup update from recent git activity |
+| [todo](skills/todo/SKILL.md) | `/todo [path]` | Lists and prioritizes TODO/FIXME/HACK comments |
 | [system-design](skills/system-design/SKILL.md) | `/system-design [prompt]` | Designs scalable systems end-to-end with reference material |
 | [solidity-dapp](skills/solidity-dapp/SKILL.md) | `/solidity-dapp [prompt]` | Writes, reviews, and secures Solidity contracts and web3 frontends |
 | [improve-codebase-architecture](skills/improve-codebase-architecture/SKILL.md) | `/improve-codebase-architecture [area]` | Finds deepening opportunities and presents them as a visual HTML report |
@@ -58,9 +67,9 @@ The last four skills are vendored from [mattpocock/skills](https://github.com/ma
 ## Authoring your own
 
 - **New agent**: copy [TEMPLATE.md](TEMPLATE.md) → `agents/<name>.md`
-- **New skill**: copy [skills/SKILL-TEMPLATE.md](skills/SKILL-TEMPLATE.md) → `skills/<name>.md`
+- **New skill**: copy [skills/SKILL-TEMPLATE.md](skills/SKILL-TEMPLATE.md) → `skills/<name>/SKILL.md`
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for quality guidelines and review checklist.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for quality guidelines and the review checklist, and run `claude plugin validate .` before opening a PR.
 
 ## Principles
 

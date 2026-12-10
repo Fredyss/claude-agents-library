@@ -6,9 +6,12 @@
   "description": "Curated Claude Code subagents and skills",
   "plugins": [
     {
-      "name": "claude-agents-library",
+      "name": "fredyss-agents",
       "source": "./",
       "description": "All agents and skills: code review, security audit, JS/TS, Python, Solidity, system design, and more."
     }
-  ]
+  ],
+  "renames": {
+    "claude-agents-library": "fredyss-agents"
+  }
 }

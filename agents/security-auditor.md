@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: Use PROACTIVELY before commits, PRs, or deploys that touch auth, input handling, file I/O, crypto, network calls, dependencies, or secrets. Scans diffs for OWASP Top 10 issues and leaked credentials. Read-only.
+description: Use PROACTIVELY before commits, PRs or deploys that touch auth, input handling, file I/O, crypto, network calls, dependencies or secrets; scans the diff for OWASP Top 10 issues and leaked credentials, read-only.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
@@ -61,6 +61,7 @@ Run a grep sweep for common secret patterns:
 ```
 AKIA[0-9A-Z]{16}              # AWS access key
 ghp_[A-Za-z0-9]{36}           # GitHub PAT
+github_pat_[A-Za-z0-9_]{82}   # GitHub fine-grained PAT
 sk-[A-Za-z0-9]{20,}           # OpenAI / Anthropic style
 xox[baprs]-[A-Za-z0-9-]+      # Slack
 -----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----

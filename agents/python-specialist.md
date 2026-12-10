@@ -1,6 +1,6 @@
 ---
 name: python-specialist
-description: Use when working on Python code — writing, refactoring, debugging, or answering Python-specific questions. Detects framework (Django/FastAPI/Flask/etc.) from pyproject.toml or requirements. Handles typing, async, performance, and idiomatic patterns.
+description: Use when writing, refactoring or debugging Python or answering Python-specific questions; detects the framework (Django, FastAPI, Flask, etc.) and tooling from the project and follows its conventions.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 ---

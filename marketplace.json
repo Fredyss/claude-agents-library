@@ -21,7 +21,7 @@
     },
     {
       "name": "fullstack-developer",
-      "description": "Builds complete features spanning database, API, and frontend as a cohesive unit.",
+      "description": "Delivers one feature end to end across schema, API, and UI so the layers agree; verifies with the project's own checks.",
       "tags": ["fullstack", "backend", "frontend"],
       "file": "agents/fullstack-developer.md",
       "install_to": ".claude/agents/"
@@ -60,13 +60,6 @@
       "tags": ["architecture", "backend", "system-design"],
       "file": "agents/system-design-expert.md",
       "install_to": ".claude/agents/"
-    },
-    {
-      "name": "web3-specialist",
-      "description": "Smart contracts, EVM tooling (Foundry/Hardhat), and web3 client libraries (ethers/viem/wagmi).",
-      "tags": ["web3", "solidity", "blockchain"],
-      "file": "agents/web3-specialist.md",
-      "install_to": ".claude/agents/"
     }
   ],
   "skills": [
@@ -74,25 +67,28 @@
       "name": "explain",
       "description": "Explains what a file or function does, why it exists, and how it connects to surrounding code.",
       "tags": ["docs", "exploration"],
-      "type": "file",
-      "file": "commands/explain.md",
-      "install_to": ".claude/commands/"
+      "type": "directory",
+      "path": "skills/explain",
+      "files": ["skills/explain/SKILL.md"],
+      "install_to": ".claude/skills/"
     },
     {
       "name": "standup",
       "description": "Generates a standup update from recent git activity.",
       "tags": ["productivity", "git"],
-      "type": "file",
-      "file": "commands/standup.md",
-      "install_to": ".claude/commands/"
+      "type": "directory",
+      "path": "skills/standup",
+      "files": ["skills/standup/SKILL.md"],
+      "install_to": ".claude/skills/"
     },
     {
       "name": "todo",
       "description": "Lists and prioritizes TODO/FIXME/HACK comments across the codebase.",
       "tags": ["productivity", "quality"],
-      "type": "file",
-      "file": "commands/todo.md",
-      "install_to": ".claude/commands/"
+      "type": "directory",
+      "path": "skills/todo",
+      "files": ["skills/todo/SKILL.md"],
+      "install_to": ".claude/skills/"
     },
     {
       "name": "system-design",

@@ -1,11 +1,12 @@
 ---
 name: solidity-dapp
-description: Write, review, test, and reason about Solidity smart contracts and full-stack Ethereum/EVM dApps. Use this skill whenever the user is writing or reviewing Solidity (.sol) code, building or debugging a smart contract (token, NFT, vault, DAO, escrow, auction, staking, etc.), asks about Solidity language features (types, mappings, modifiers, storage vs memory, custom errors, inheritance), wants ERC standards (ERC-20, ERC-721, ERC-1155) or OpenZeppelin, needs help with smart-contract security (reentrancy, access control, overflow), works with Foundry/Hardhat/Remix, deploys or verifies a contract, optimizes gas, or connects a contract to a frontend with ethers.js/viem/wagmi — even if they don't say "Solidity" or "dApp" explicitly. Prefer this skill for anything involving EVM smart contracts or web3 frontends.
+description: Writes, reviews, tests and secures Solidity smart contracts and EVM dApp frontends, with references on language, patterns, security, tooling and viem/ethers/wagmi integration. Use when the user works on .sol code, builds or audits a token, NFT, vault, DAO or similar contract, uses Foundry/Hardhat/Remix or OpenZeppelin, deploys or verifies a contract, optimizes gas, or connects a contract to a frontend.
+argument-hint: "[task or contract]"
 ---
 
 # Solidity & dApp Development
 
-A practical toolkit for building EVM smart contracts and the dApps around them, current to Solidity **v0.8.35** (latest as of this writing). Smart contracts are unusual software: they are immutable once deployed, publicly visible, hold real value, and run in an adversarial environment where any bug is an open invitation. So this skill is **security-first** — correctness and safety outrank cleverness and even gas savings.
+A practical toolkit for building EVM smart contracts and the dApps around them, current to Solidity **0.8.39** and the **0.9.0** breaking release (December 2026). Smart contracts are unusual software: they are immutable once deployed, publicly visible, hold real value, and run in an adversarial environment where any bug is an open invitation. So this skill is **security-first** — correctness and safety outrank cleverness and even gas savings.
 
 Use it to write new contracts, review existing ones, debug, test, deploy, optimize gas, or wire a contract up to a frontend.
 
@@ -13,7 +14,7 @@ Use it to write new contracts, review existing ones, debug, test, deploy, optimi
 
 Apply these unless the user has a specific reason to deviate. They reflect current (0.8.x) best practice, not legacy tutorials.
 
-- **Pin a recent compiler.** Start files with `// SPDX-License-Identifier: MIT` then `pragma solidity ^0.8.20;` (or newer). A license identifier and a pinned pragma are expected on every file.
+- **Pin a recent compiler.** Start files with `// SPDX-License-Identifier: MIT` then `pragma solidity ^0.8.20;` (or newer). A license identifier and a pinned pragma are expected on every file. 0.9.0 is out but OpenZeppelin 5.7 still requires `^0.8.20`, so OpenZeppelin-based projects stay on the newest 0.8.x for now; see the 0.9.0 section of `references/language.md` before moving.
 - **Arithmetic is checked by default.** Since 0.8.0, `+`, `-`, `*` revert on overflow/underflow. Only wrap math in `unchecked { }` when you've *proven* it can't overflow and need the gas — and say why.
 - **Don't reinvent standards.** Use audited **OpenZeppelin** contracts for ERC-20/721/1155, `Ownable`, `AccessControl`, `ReentrancyGuard`, `SafeERC20`, pausing, and proxies. Hand-rolling these is a leading source of bugs.
 - **Prefer `call` for sending ETH, not `transfer`/`send`.** `transfer`/`send` forward a fixed 2300 gas and break with smart-contract wallets; they're also being deprecated (warned since 0.8.31). Use `(bool ok, ) = recipient.call{value: amount}(""); require(ok);` — and guard against reentrancy.
