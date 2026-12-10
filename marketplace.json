@@ -135,7 +135,8 @@
       "files": [
         "skills/improve-codebase-architecture/SKILL.md",
         "skills/improve-codebase-architecture/HTML-REPORT.md",
-        "skills/improve-codebase-architecture/LICENSE"
+        "skills/improve-codebase-architecture/LICENSE",
+        "skills/improve-codebase-architecture/agents/openai.yaml"
       ],
       "install_to": ".claude/skills/"
     },
@@ -149,7 +150,8 @@
         "skills/codebase-design/SKILL.md",
         "skills/codebase-design/DEEPENING.md",
         "skills/codebase-design/DESIGN-IT-TWICE.md",
-        "skills/codebase-design/LICENSE"
+        "skills/codebase-design/LICENSE",
+        "skills/codebase-design/agents/openai.yaml"
       ],
       "install_to": ".claude/skills/"
     },
@@ -163,7 +165,8 @@
         "skills/domain-modeling/SKILL.md",
         "skills/domain-modeling/ADR-FORMAT.md",
         "skills/domain-modeling/GLOSSARY-FORMAT.md",
-        "skills/domain-modeling/LICENSE"
+        "skills/domain-modeling/LICENSE",
+        "skills/domain-modeling/agents/openai.yaml"
       ],
       "install_to": ".claude/skills/"
     },
@@ -175,7 +178,8 @@
       "path": "skills/grilling",
       "files": [
         "skills/grilling/SKILL.md",
-        "skills/grilling/LICENSE"
+        "skills/grilling/LICENSE",
+        "skills/grilling/agents/openai.yaml"
       ],
       "install_to": ".claude/skills/"
     }
