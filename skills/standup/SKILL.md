@@ -14,7 +14,7 @@ Time range: $ARGUMENTS
 ## What to do
 
 1. **Pick the range.** Use `$ARGUMENTS` as a `git log --since` value if given (e.g. `"3 days ago"`, `"last friday"`). If empty, use `"yesterday"`, except on Monday, where you use `"last friday"`.
-2. **Identify the author.** Run `git var GIT_AUTHOR_IDENT` and take the email between `<` and `>`. If there's no email, stop and say so: an empty author filter would match everyone's commits.
+2. **Identify the author.** Use `git config user.email`. If it's unset, use the email between `<` and `>` in `git var GIT_AUTHOR_IDENT` (the address git generated for the user's commits) and mention in the output that `user.email` isn't configured. Never run with an empty `--author`: it matches everyone.
 3. **One filter for every command below**, written `<filter>`: `--all --no-merges --since="<range>" --author="<email>"`. Spell it out in each command; don't put it in a shell variable, because word-splitting breaks the quoted range.
 4. **Commits:** `git log <filter> --format='%h %ad %s' --date=short`
 5. **What changed:** `git log <filter> --stat --format='--- %s'`

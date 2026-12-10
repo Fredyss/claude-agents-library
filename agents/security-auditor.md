@@ -1,6 +1,6 @@
 ---
 name: security-auditor
-description: Use PROACTIVELY before commits, PRs, or deploys that touch auth, input handling, file I/O, crypto, network calls, dependencies, or secrets. Scans diffs for OWASP Top 10 issues and leaked credentials. Read-only.
+description: Use PROACTIVELY before commits, PRs or deploys that touch auth, input handling, file I/O, crypto, network calls, dependencies or secrets; scans the diff for OWASP Top 10 issues and leaked credentials, read-only.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

@@ -1,6 +1,6 @@
 ---
 name: js-ts-specialist
-description: Use when working on JavaScript or TypeScript code — frontend, Node backend, or full-stack. Detects framework (React, Vue, Svelte, Next, Nest, Express, etc.) from package.json. Handles types, async, bundling, and idiomatic patterns.
+description: Use when writing, refactoring or debugging JavaScript or TypeScript (frontend, Node backend or full-stack); detects the framework, runtime and tooling from the project and follows its conventions.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 ---
