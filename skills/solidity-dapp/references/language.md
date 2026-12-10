@@ -112,7 +112,7 @@ A revert undoes all state changes in the transaction and refunds remaining gas. 
 
 ## 0.9.0 breaking changes (December 2026)
 
-0.9.0 is the first breaking release since 0.8.0, and deliberately small. Solidity now plans more frequent breaking releases, so expect 0.10 sooner than six years.
+0.9.0 is the first breaking release since 0.8.0, and deliberately small; the Solidity team plans more frequent breaking releases from now on.
 
 - **Virtual modifiers are disallowed.** Move the overridable logic into a `virtual` internal function.
 - **Comparing internal function pointers is disallowed.**
@@ -121,4 +121,4 @@ A revert undoes all state changes in the transaction and refunds remaining gas. 
 - **`pragma experimental SMTChecker;` is removed**; enable the model checker with engine `chc` instead (BMC and the cvc5 backend are gone).
 - Full list: https://docs.soliditylang.org/en/v0.9.0/090-breaking-changes.html
 
-**Which compiler to use.** A `^0.8.x` pragma means `<0.9.0`, so existing code won't silently pick up 0.9. OpenZeppelin Contracts 5.7 still declares `pragma solidity ^0.8.20;`, so a project that imports it stays on the newest 0.8.x (0.8.39) until its dependencies support 0.9. New code with no such dependencies can target 0.9. Either way, use the newest compiler the dependency tree allows.
+**Which compiler to use.** A `^0.8.x` pragma means `<0.9.0`, so existing code won't silently pick up 0.9. OpenZeppelin Contracts 5.7 still declares `pragma solidity ^0.8.20;`, so a project that imports it stays on the newest 0.8.x (0.8.39) until its dependencies support 0.9. New code with no such dependencies can target 0.9. Either way, use the newest compiler the dependency tree allows: Solidity ships fixes only in new releases, not as patches to older ones.

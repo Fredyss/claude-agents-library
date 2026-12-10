@@ -13,7 +13,8 @@ Scope: $ARGUMENTS
 ## What to do
 
 1. **Search tracked files only**, so `node_modules`, build output and anything else in `.gitignore` are skipped:
-   `git grep -nE '\b(TODO|FIXME|HACK|XXX)\b' -- <scope>`
+   `git grep -nwE 'TODO|FIXME|HACK|XXX' -- <scope>`
+   Use `-w`, not `\b`: `git grep -E` uses the platform's POSIX regex, which has no `\b` on macOS.
    Use `$ARGUMENTS` as `<scope>` (a path or a pathspec glob like `'*.ts'`); if empty, search the whole repo (omit `-- <scope>`). Outside a git repo, fall back to `grep -rnE` with `--exclude-dir` for `node_modules`, `.git`, `dist`, `build` and `vendor`.
 2. **Drop false positives:** matches inside string literals, lockfiles, vendored or generated code, and docs that only mention the markers (like this skill).
 3. **Group:** FIXME / XXX (broken or dangerous) before HACK (workaround) before TODO (planned work). Within a group, order by file.

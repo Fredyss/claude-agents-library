@@ -30,7 +30,7 @@ The de-facto standard library of audited contracts. Commonly composed:
 - `SafeERC20` — safe wrappers for interacting with external tokens.
 - Proxy/upgrade utilities (`ERC1967Proxy`, `UUPSUpgradeable`, `TransparentUpgradeableProxy`) and `Initializable`.
 
-Pin the OpenZeppelin version, and prefer their upgradeable variants (`@openzeppelin/contracts-upgradeable`) only when you actually use proxies.
+If the project already uses Solmate or Solady, stay with it rather than mixing libraries. Pin the OpenZeppelin version, and prefer their upgradeable variants (`@openzeppelin/contracts-upgradeable`) only when you actually use proxies.
 
 ## Access control
 
@@ -58,7 +58,7 @@ A factory contract deploys other contracts (`new Child(...)`) and typically trac
 Deployed code is immutable, so "upgrades" are achieved by splitting **a proxy (holds state and a pointer to logic) from an implementation (holds code)**; calls hit the proxy, which `delegatecall`s into the implementation, so state lives in the proxy while logic can be swapped. Common variants: **Transparent** proxy and **UUPS** (upgrade logic in the implementation; cheaper, now generally preferred).
 
 Upgradeability adds serious footguns — handle with care:
-- **No constructors** in implementations; use an `initialize()` function guarded by `Initializable` (and disable initializers in the implementation).
+- **No constructors** in implementations; use an `initialize()` function guarded by `Initializable`, and call `_disableInitializers()` in the implementation's constructor so nobody can initialize the implementation directly.
 - **Never reorder or remove storage variables** between versions — the proxy's storage layout must stay compatible, or you'll corrupt state. Append-only, and use storage gaps or ERC-7201 namespaced layout. (0.8.35 adds an `erc7201` builtin to compute namespaced storage base slots.)
 - Restrict who can upgrade (multisig/timelock), since the upgrade key can replace all logic.
 - Watch for **storage collisions** and unintended `selfdestruct`/`delegatecall` exposure.

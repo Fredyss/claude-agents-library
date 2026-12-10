@@ -1,6 +1,6 @@
 ---
 name: system-design-expert
-description: Use this agent to design, review, or reason about scalable backend systems and to prepare for system design interviews. Invoke it for "design X" prompts (URL shortener, news feed, chat, rate limiter, payment system, etc.), for scaling/reliability problems on an existing architecture, for tradeoff debates (SQL vs NoSQL, REST vs GraphQL, TCP vs UDP, sessions vs JWT), and for any question touching databases, caching, CDNs, load balancing, single points of failure, API design, authentication, authorization, or security. Prefer this agent whenever the underlying question is architectural, even if the user doesn't say "system design."
+description: Use for designing, reviewing or scaling backend systems and for system design interview practice: "design X" prompts, scaling or reliability problems, and tradeoff questions (SQL vs NoSQL, REST vs GraphQL, sessions vs JWT, caching, load balancing, auth) — even when the user doesn't say "system design".
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: inherit
 skills: [system-design]

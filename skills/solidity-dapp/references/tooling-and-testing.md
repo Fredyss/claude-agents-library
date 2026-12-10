@@ -46,13 +46,13 @@ Layer your tests; each catches a different class of bug:
 3. **Fuzz tests** — feed randomized inputs to surface edge cases (overflow boundaries, zero/empty, extreme values) you wouldn't enumerate by hand.
 4. **Invariant tests** — assert properties that must hold across *any* sequence of calls (e.g. "sum of balances == totalSupply", "vault can always cover withdrawals"). The highest-value technique for stateful contracts.
 5. **Attacker-scenario tests** — write a malicious contract that attempts reentrancy/abuse and assert it fails.
-6. **Fork tests** — exercise integrations against real protocols/tokens on a forked network.
+6. **Fork tests** — exercise integrations against real protocols/tokens on a forked network. Pin the fork block number so results are reproducible.
 
-Aim for high coverage, but coverage is necessary not sufficient — invariants and adversarial tests catch what line coverage misses.
+Target 100% branch coverage on code that moves value, but coverage is necessary not sufficient — invariants and adversarial tests catch what line coverage misses.
 
 ## Static analysis
 
-Run automated analyzers as a cheap first pass: **Slither** (fast, catches many known bug classes and bad patterns) and optionally Mythril/symbolic tools. They produce false positives — triage, don't blindly obey — but they routinely catch missing checks, reentrancy, and shadowing. For anything holding meaningful value, an independent professional **audit** is the real bar; tools and tests don't replace it.
+Run automated analyzers as a cheap first pass: **Slither** (fast, catches many known bug classes and bad patterns) and, for critical invariants, symbolic testing with **Halmos** (runs Foundry-style tests symbolically) or Mythril. They produce false positives — triage, don't blindly obey — but they routinely catch missing checks, reentrancy, and shadowing. For anything holding meaningful value, an independent professional **audit** is the real bar; tools and tests don't replace it.
 
 ## Deployment and verification
 

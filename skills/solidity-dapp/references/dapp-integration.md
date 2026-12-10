@@ -55,6 +55,8 @@ A robust write flow:
 2. **Wait for the receipt** (`wait()` in ethers, `useWaitForTransactionReceipt` in wagmi) before treating the change as done.
 3. On success, update the UI from fresh chain state or the emitted event; on failure (revert, user rejection, out-of-gas), show a clear, decoded error.
 
+Model the whole lifecycle as explicit UI states: idle → simulating → awaiting signature → pending → confirming → success / error.
+
 Always handle the **user-rejection** path (they declined in the wallet) — it's the most common "error" and isn't a bug. Consider estimating gas and simulating the call first to catch reverts before the user signs.
 
 ## Listening to events and indexing
@@ -63,9 +65,9 @@ Contracts communicate state changes via **events** (see `language.md`). The fron
 
 ## Frontend-side pitfalls
 
-- **Never put a private key or mnemonic in frontend code.** Signing happens in the user's wallet, always.
+- **Never put a private key or mnemonic in frontend code.** Signing happens in the user's wallet, always. Server-side signers (relayers, bots) belong in a KMS/HSM, not in a `.env` file.
 - **Don't trust the frontend for security.** Disabling a button is not access control — every check that matters must be enforced *in the contract*. The UI is a convenience, not a guard.
 - **Handle decimals correctly.** Token amounts are integers scaled by `decimals` (usually 18). Convert at the UI edge (`parseUnits`/`formatUnits`); never do floating-point token math.
 - **Account for confirmation latency and reorgs** — don't render a write as final before it's mined (and for high value, wait for several confirmations).
-- **Validate the chain ID** so users don't accidentally transact on the wrong network.
+- **Validate the chain ID** so users don't accidentally transact on the wrong network. Keep chain IDs, RPCs and contract addresses in one config module instead of scattering them across files.
 - Surface clear, human-readable errors by decoding custom errors/revert reasons from the ABI rather than dumping raw RPC errors.

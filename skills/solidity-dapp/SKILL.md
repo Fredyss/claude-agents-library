@@ -1,6 +1,7 @@
 ---
 name: solidity-dapp
-description: Write, review, test, and reason about Solidity smart contracts and full-stack Ethereum/EVM dApps. Use this skill whenever the user is writing or reviewing Solidity (.sol) code, building or debugging a smart contract (token, NFT, vault, DAO, escrow, auction, staking, etc.), asks about Solidity language features (types, mappings, modifiers, storage vs memory, custom errors, inheritance), wants ERC standards (ERC-20, ERC-721, ERC-1155) or OpenZeppelin, needs help with smart-contract security (reentrancy, access control, overflow), works with Foundry/Hardhat/Remix, deploys or verifies a contract, optimizes gas, or connects a contract to a frontend with ethers.js/viem/wagmi — even if they don't say "Solidity" or "dApp" explicitly. Prefer this skill for anything involving EVM smart contracts or web3 frontends.
+description: Writes, reviews, tests and secures Solidity smart contracts and EVM dApp frontends, with references on language, patterns, security, tooling and viem/ethers/wagmi integration. Use when the user works on .sol code, builds or audits a token, NFT, vault, DAO or similar contract, uses Foundry/Hardhat/Remix or OpenZeppelin, deploys or verifies a contract, optimizes gas, or connects a contract to a frontend.
+argument-hint: "[task or contract]"
 ---
 
 # Solidity & dApp Development

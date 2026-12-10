@@ -1,6 +1,6 @@
 ---
 name: solidity-specialist
-description: Use for any EVM smart-contract or web3 work — writing, reviewing, auditing, testing, debugging or gas-optimizing Solidity (or Vyper) contracts; ERC-20/721/1155 and OpenZeppelin; Foundry/Hardhat/Remix; deployment and verification; and dApp frontends with viem/ethers/wagmi — even when the user doesn't say "Solidity".
+description: Use for any EVM smart-contract or web3 work — writing, reviewing, auditing, testing, debugging or gas-optimizing Solidity contracts; ERC-20/721/1155 and OpenZeppelin; Foundry/Hardhat/Remix; deployment and verification; and dApp frontends with viem/ethers/wagmi — even when the user doesn't say "Solidity".
 tools: Read, Grep, Glob, Bash, Edit, Write, WebSearch, WebFetch
 model: inherit
 skills: [solidity-dapp]
@@ -56,6 +56,9 @@ When writing or editing contracts:
 
 ### Tests
 - <added / still missing>
+
+### Gas
+- <forge snapshot delta, if gas-relevant>
 
 ### Commands to run
 - forge test / forge snapshot / slither . / etc.

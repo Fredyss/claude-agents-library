@@ -59,7 +59,7 @@ Your skill should pass **at least 3 of these 5** checks:
 - **Specify output format explicitly**: agents and skills without it return inconsistent shapes.
 - **System prompt / body length**: 30–150 lines for agents. Skills: keep `SKILL.md` under 500 lines and move the rest into reference files. Longer is usually bloat.
 - **Descriptions are always loaded**: every agent and skill description sits in context in every session. Keep them to one or two sentences; detail belongs in the body.
-- **No overlapping triggers**: if two agents' descriptions match the same request, delegation becomes unpredictable. Merge them or sharpen the boundary.
+- **No overlapping triggers**: if two agents (or two skills) match the same request, delegation becomes unpredictable. Merge them or sharpen the boundary. An agent and the companion skill it preloads may share triggers: the skill serves the main conversation, the agent serves delegated work.
 
 ## Review checklist — agents
 
