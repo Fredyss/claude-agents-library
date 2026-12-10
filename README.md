@@ -5,11 +5,19 @@ A curated library of Claude Code subagents and skills.
 ## Install via plugin (recommended)
 
 ```shell
-/plugin marketplace add Fredyss/claude-agents-library
-/plugin install claude-agents-library@claude-agents-library
+/plugin install fredyss-agents --marketplace Fredyss/claude-agents-library
 ```
 
-Skills are invoked as `/claude-agents-library:explain`, agents work automatically.
+On Claude Code older than 2.1.275, add the marketplace first:
+
+```shell
+/plugin marketplace add Fredyss/claude-agents-library
+/plugin install fredyss-agents@claude-agents-library
+```
+
+Skills are invoked as `/fredyss-agents:explain`, agents work automatically.
+
+The plugin was called `claude-agents-library` until December 2026; Claude Code no longer accepts names starting with `claude-`. The marketplace declares the rename; if your install doesn't move over after `/plugin marketplace update claude-agents-library`, uninstall `claude-agents-library` and install `fredyss-agents` with the command above.
 
 To pick up later changes, run `/plugin marketplace update claude-agents-library`. The plugin has no pinned version, so every merge to `main` is an update.
 
