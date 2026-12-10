@@ -155,14 +155,14 @@
     },
     {
       "name": "domain-modeling",
-      "description": "Builds and sharpens a project's domain model — glossary terms in CONTEXT.md and decisions as ADRs. Vendored from mattpocock/skills (MIT).",
+      "description": "Builds and sharpens a project's domain model — glossary terms in GLOSSARY.md and decisions as ADRs. Vendored from mattpocock/skills (MIT).",
       "tags": ["architecture", "domain", "docs"],
       "type": "directory",
       "path": "skills/domain-modeling",
       "files": [
         "skills/domain-modeling/SKILL.md",
         "skills/domain-modeling/ADR-FORMAT.md",
-        "skills/domain-modeling/CONTEXT-FORMAT.md",
+        "skills/domain-modeling/GLOSSARY-FORMAT.md",
         "skills/domain-modeling/LICENSE"
       ],
       "install_to": ".claude/skills/"
