@@ -4,14 +4,14 @@
 
 1. Copy [TEMPLATE.md](TEMPLATE.md) to `agents/<name>.md`.
 2. Fill in frontmatter and body. Plugin agents ignore `permissionMode`, `hooks` and `mcpServers`, so don't rely on them.
-3. Add a row to the agents table in [README.md](README.md) and an entry in [marketplace.json](marketplace.json).
+3. Add a row to the agents table in [README.md](README.md).
 4. Open a PR.
 
 ## Adding a skill
 
 1. Copy [skills/SKILL-TEMPLATE.md](skills/SKILL-TEMPLATE.md) to `skills/<name>/SKILL.md`. The directory name is the command name.
 2. Fill in the frontmatter (`name`, `description`, and `argument-hint` if it takes input) and the body. Put long reference material in files next to `SKILL.md`.
-3. Add a row to the skills table in [README.md](README.md) and an entry in [marketplace.json](marketplace.json).
+3. Add a row to the skills table in [README.md](README.md).
 4. Open a PR.
 
 Don't add new files under `commands/`: Claude Code has merged commands into skills, and plugin docs prefer `skills/`.
