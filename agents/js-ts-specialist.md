@@ -1,6 +1,6 @@
 ---
 name: js-ts-specialist
-description: Use when writing, refactoring or debugging JavaScript or TypeScript (frontend, Node backend or full-stack); detects the framework, runtime and tooling from the project and follows its conventions.
+description: Use when writing, refactoring or debugging JavaScript or TypeScript (frontend, Node backend or full-stack: React, Vue, Svelte, Next, Nest, Express and others); detects the framework, runtime and tooling from the project and follows its conventions.
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 ---

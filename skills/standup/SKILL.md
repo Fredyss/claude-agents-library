@@ -33,6 +33,8 @@ Time range: $ARGUMENTS
 
 **Blockers**
 - <blockers found in commit messages or new TODO/FIXME lines, or "None">
+
+<only if step 2 used the fallback: "Note: git user.email isn't set; matched commits by <email>.">
 ```
 
 Keep each bullet to one line. If the range has no commits, say so and suggest a wider range (e.g. `/standup "1 week ago"`).
