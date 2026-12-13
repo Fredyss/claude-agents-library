@@ -5,7 +5,7 @@ argument-hint: "[PR, commit range, or file]"
 disable-model-invocation: true
 ---
 
-<!-- Adapted from https://github.com/cursor/plugins/tree/main/pstack (MIT, commit 67f6abc): added $ARGUMENTS handling, explain in place of how/why, a fresh-context subagent in place of the multi-model arena, and /unslop left to the user -->
+<!-- Adapted from https://github.com/cursor/plugins/tree/main/pstack (MIT, commit 67f6abc): rewritten description, added $ARGUMENTS handling, explain in place of how/why, a fresh-context subagent in place of the multi-model arena, and /unslop left to the user -->
 
 # Blast radius
 
@@ -14,7 +14,7 @@ Find what a change breaks somewhere else, before it ships. Use for "blast radius
 Target: $ARGUMENTS
 
 - **A PR or commit range:** that change.
-- **A file:** that file's changes on the current branch since its merge base with the default branch, plus uncommitted ones.
+- **A file:** that file's changes on the current branch since its merge base with the default branch, plus uncommitted ones. A new, untracked file counts as a change in full.
 - **Empty:** the current branch's diff from its merge base with the default branch, plus uncommitted changes.
 
 If the target doesn't resolve to a change, or the resolved diff is empty, say so and ask what to check.
