@@ -1,11 +1,11 @@
 ---
 name: blast-radius
-description: "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust."
+description: "Finds what a change could break beyond the diff before it ships, and proves the one fact it's safe because of by running real code. Use when the user asks for the blast radius of a change, what it could break, or a check of a small diff they don't trust."
 argument-hint: "[PR, commit range, or file]"
 disable-model-invocation: true
 ---
 
-<!-- Adapted from https://github.com/cursor/plugins/tree/main/pstack (MIT, commit 67f6abc): Claude Code tool names, no multi-model arena step -->
+<!-- Adapted from https://github.com/cursor/plugins/tree/main/pstack (MIT, commit 67f6abc): added $ARGUMENTS handling, explain in place of how/why, a fresh-context subagent in place of the multi-model arena, and /unslop left to the user -->
 
 # Blast radius
 
@@ -13,7 +13,11 @@ Find what a change breaks somewhere else, before it ships. Use for "blast radius
 
 Target: $ARGUMENTS
 
-If the target is empty, use the current branch's diff from its merge base with the default branch, plus uncommitted changes.
+- **A PR or commit range:** that change.
+- **A file:** that file's changes on the current branch since its merge base with the default branch, plus uncommitted ones.
+- **Empty:** the current branch's diff from its merge base with the default branch, plus uncommitted changes.
+
+If the target doesn't resolve to a change, or the resolved diff is empty, say so and ask what to check.
 
 Companion to `explain`, which tells you what the code does. Blast radius tells you what it breaks somewhere else.
 
@@ -52,6 +56,6 @@ Step 4 is usually one small script that imports the same library the app ships a
 - **Cleared.** What you checked and why it's fine.
 - **Before you merge.** The cheapest test or repro that catches the real bug, including the script you wrote.
 
-Write it through `unslop`, cite real code, and strip anything private before it goes anywhere public.
+Write it plainly, cite real code, and strip anything private before it goes anywhere public. If the user wants the prose tightened, they can run `/unslop` on it.
 
 **Reply:** the writeup above, with the one safety fact either proven or marked unproven.

@@ -64,7 +64,7 @@ Each skill is a directory under `skills/`. Copy the whole directory into:
 | [prototype](skills/prototype/SKILL.md) | `/prototype` | Builds throwaway code to answer one logic or UI design question |
 | [handoff](skills/handoff/SKILL.md) | `/handoff [next focus]` | Compacts the conversation into a handoff doc for a fresh agent |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | `/writing-for-agents` | How to write skills, agents and CLAUDE.md files that agents follow reliably |
-| [blast-radius](skills/blast-radius/SKILL.md) | `/blast-radius [PR or range]` | Finds what a change breaks beyond the diff and proves the fact it's safe because of |
+| [blast-radius](skills/blast-radius/SKILL.md) | `/blast-radius [PR, range, or file]` | Finds what a change breaks beyond the diff and proves the fact it's safe because of |
 | [correct](skills/correct/SKILL.md) | `/correct` | Turns mistakes agents keep repeating into architecture, types, lints or tests |
 | [unslop](skills/unslop/SKILL.md) | `/unslop` | Cuts AI tells from a piece of writing |
 
