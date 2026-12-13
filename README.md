@@ -59,8 +59,18 @@ Each skill is a directory under `skills/`. Copy the whole directory into:
 | [codebase-design](skills/codebase-design/SKILL.md) | `/codebase-design` | Vocabulary and principles for designing deep, testable modules |
 | [domain-modeling](skills/domain-modeling/SKILL.md) | `/domain-modeling` | Maintains the project glossary (GLOSSARY.md) and records ADRs |
 | [grilling](skills/grilling/SKILL.md) | `/grilling` | Stress-tests a plan or decision through relentless questioning |
+| [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | `/diagnosing-bugs` | Debugs hard bugs and perf regressions: build a red feedback loop first, then hypothesise |
+| [tdd](skills/tdd/SKILL.md) | `/tdd` | Test-first red → green loop with rules for tests worth keeping |
+| [prototype](skills/prototype/SKILL.md) | `/prototype` | Builds throwaway code to answer one logic or UI design question |
+| [handoff](skills/handoff/SKILL.md) | `/handoff [next focus]` | Compacts the conversation into a handoff doc for a fresh agent |
+| [writing-for-agents](skills/writing-for-agents/SKILL.md) | `/writing-for-agents` | How to write skills, agents and CLAUDE.md files that agents follow reliably |
+| [blast-radius](skills/blast-radius/SKILL.md) | `/blast-radius [PR or range]` | Finds what a change breaks beyond the diff and proves the fact it's safe because of |
+| [correct](skills/correct/SKILL.md) | `/correct` | Turns mistakes agents keep repeating into architecture, types, lints or tests |
+| [unslop](skills/unslop/SKILL.md) | `/unslop` | Cuts AI tells from a piece of writing |
 
-The last four skills are vendored from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, v1.3.2). `improve-codebase-architecture` builds on the other three — install them together for the full workflow.
+`improve-codebase-architecture`, `codebase-design`, `domain-modeling`, `grilling`, `diagnosing-bugs`, `tdd`, `prototype`, `handoff` and `writing-for-agents` are vendored from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, v1.3.2). `improve-codebase-architecture` builds on `codebase-design`, `domain-modeling` and `grilling`, and `tdd` uses `codebase-design`: install them together for the full workflow.
+
+`blast-radius`, `correct` and `unslop` come from [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Lauren Tan); `blast-radius` is adapted for Claude Code.
 
 ---
 
